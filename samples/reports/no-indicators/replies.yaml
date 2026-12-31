@@ -1,0 +1,33 @@
+# Hand-written stand-ins for model replies. They test the workflow, not a model.
+extract:
+- output:
+    facts:
+    - claim_type: attacker_behavior
+      statement: Intruders phone help desks and pose as employees to get resets.
+      value: null
+      cves: []
+      excerpt: intruders phone help desks and pose as employees who lost their phone
+    - claim_type: attacker_behavior
+      statement: Intruders sign in to the VPN with the reset account.
+      value: null
+      cves: []
+      excerpt: the intruders sign in to the VPN with the reset account
+    - claim_type: mitigation
+      statement: Call employees back on a known number before a reset.
+      value: null
+      cves: []
+      excerpt: We recommend calling employees back on a known number before any reset.
+    names: []
+    embedded_instructions: []
+map:
+- output:
+    behaviors:
+    - behavior_id: B1
+      techniques: []
+      none_because: The text does not say enough to pick one.
+    - behavior_id: B2
+      techniques:
+      - technique_id: T1078
+        name: Valid Accounts
+        reason: They sign in with a real account.
+      none_because: null

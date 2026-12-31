@@ -1,0 +1,10 @@
+# Hand-written stand-ins for model replies. They test the workflow, not a model.
+triage:
+- output:
+    items:
+    - item_id: I1
+      verdict: not_relevant
+      pirs: []
+      reason: Seems to be a niche product.
+      excerpt: null
+      embedded_instructions: false

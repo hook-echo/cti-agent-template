@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "collected",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observations"
+  ],
+  "properties": {
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_type",
+          "statement",
+          "value",
+          "source_id",
+          "excerpt",
+          "credibility"
+        ],
+        "properties": {
+          "claim_type": {
+            "enum": [
+              "exploitation_status",
+              "proof_of_concept",
+              "affected_product",
+              "mitigation",
+              "attacker_behavior",
+              "embedded_instructions",
+              "other"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "enum": [
+              "exploited",
+              "none_observed",
+              null
+            ]
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "credibility": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          }
+        }
+      }
+    }
+  }
+}

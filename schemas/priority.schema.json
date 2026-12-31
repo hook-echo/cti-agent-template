@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "priority",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "priority",
+    "rule_id",
+    "why",
+    "respond_within_hours",
+    "adjustments",
+    "assets",
+    "means"
+  ],
+  "properties": {
+    "priority": {
+      "enum": [
+        "urgent",
+        "high",
+        "scheduled",
+        "no_action"
+      ]
+    },
+    "rule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1
+    },
+    "respond_within_hours": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "adjustments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "priority",
+          "rule_id",
+          "inputs"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "enum": [
+              "urgent",
+              "high",
+              "scheduled",
+              "no_action"
+            ]
+          },
+          "rule_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "exploitation",
+              "reachability",
+              "criticality",
+              "controls"
+            ],
+            "properties": {
+              "exploitation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reachability": {
+                "enum": [
+                  "internet",
+                  "internal",
+                  "isolated",
+                  "unknown"
+                ]
+              },
+              "criticality": {
+                "enum": [
+                  "critical",
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "controls": {
+                "enum": [
+                  "effective",
+                  "partial",
+                  "none",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "means": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

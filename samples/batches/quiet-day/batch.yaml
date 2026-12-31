@@ -1,0 +1,27 @@
+# SYNTHETIC. Every item, vendor and CVE is invented.
+case_id: quiet-day
+title: Nothing that answers a requirement
+as_of: '2026-12-15T09:00:00Z'
+synthetic: true
+source_errors: []
+items:
+- key: quiet-news:1
+  source_id: blog
+  reliability: C
+  tlp: clear
+  title: 'Meet our new chief marketing officer'
+  url: https://news.example/1
+  published: '2026-12-14T08:00:00Z'
+  kev: null
+  text: |
+    We are pleased to welcome a new member to the leadership team.
+- key: quiet-news:2
+  source_id: blog
+  reliability: C
+  tlp: clear
+  title: 'Ten years of our podcast'
+  url: https://news.example/2
+  published: '2026-12-14T09:00:00Z'
+  kev: null
+  text: |
+    We look back at our favorite episodes and guests.

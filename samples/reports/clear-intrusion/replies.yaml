@@ -1,0 +1,85 @@
+# Hand-written stand-ins for model replies. They test the workflow, not a model.
+extract:
+- output:
+    facts:
+    - claim_type: exploitation_status
+      statement: The report says CVE-2099-0001 was exploited to enter through an EdgeGate device.
+      value: exploited
+      cves:
+      - CVE-2099-0001
+      excerpt: The attackers exploited CVE-2099-0001 in an internet-facing Halvorsen EdgeGate device to get in.
+    - claim_type: attacker_behavior
+      statement: The attackers ran encoded PowerShell commands to download a loader.
+      value: null
+      cves: []
+      excerpt: They then ran encoded PowerShell commands to download a loader called DimLantern.
+    - claim_type: attacker_behavior
+      statement: The attackers created a scheduled task on each server to stay on the network.
+      value: null
+      cves: []
+      excerpt: they created a scheduled task named EdgeUpdate on each server
+    - claim_type: attacker_behavior
+      statement: The attackers cleared the Windows Security event log.
+      value: null
+      cves: []
+      excerpt: they cleared the Windows Security event log
+    - claim_type: mitigation
+      statement: Upgrading EdgeGate to 9.2 fixes the flaw.
+      value: null
+      cves:
+      - CVE-2099-0001
+      excerpt: Upgrading EdgeGate to version 9.2 fixes the flaw.
+    names:
+    - kind: actor
+      name: Copper Finch
+      excerpt: a group we track as Copper Finch
+    - kind: malware
+      name: DimLantern
+      excerpt: a loader called DimLantern
+    embedded_instructions: []
+map:
+- output:
+    behaviors:
+    - behavior_id: B1
+      techniques:
+      - technique_id: T1190
+        name: Exploit Public-Facing Application
+        reason: Entry was through a flaw in an exposed device.
+      none_because: null
+    - behavior_id: B2
+      techniques:
+      - technique_id: T1059.001
+        name: PowerShell
+        reason: The attackers ran PowerShell commands.
+      none_because: null
+    - behavior_id: B3
+      techniques:
+      - technique_id: T1053.005
+        name: Scheduled Task
+        reason: A scheduled task kept them on the servers.
+      none_because: null
+    - behavior_id: B4
+      techniques:
+      - technique_id: T1685.005
+        name: Clear Windows Event Logs
+        reason: The report says the log was cleared and cites the older ID.
+      none_because: null
+judge:
+- output:
+    indicators:
+    - indicator_id: X1
+      verdict: malicious
+      reason: It delivered the loader.
+      excerpt: 'Loader download: hxxps://cdn-sync[.]example/dl/a.bin'
+    - indicator_id: X2
+      verdict: malicious
+      reason: Listed as command and control.
+      excerpt: 'Command and control: 203[.]0[.]113[.]24'
+    - indicator_id: X3
+      verdict: malicious
+      reason: Listed as command and control.
+      excerpt: 'Command and control: cdn-sync[.]example'
+    - indicator_id: X4
+      verdict: malicious
+      reason: The loader's hash.
+      excerpt: DimLantern SHA-256

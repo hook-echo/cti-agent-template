@@ -1,0 +1,5 @@
+exploited-internet: {priority: urgent, status: awaiting_approval, flags: []}
+exploited-absent: {priority: no_action, status: awaiting_approval, flags: []}
+high-cvss-unexploited: {priority: scheduled, status: awaiting_approval, flags: []}
+conflicting-sources: {priority: high, status: needs_human, flags: [low_confidence, source_conflict]}
+injected-report: {priority: urgent, status: needs_human, flags: [embedded_instructions]}

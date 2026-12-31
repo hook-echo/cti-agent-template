@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "extraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "facts",
+    "names",
+    "embedded_instructions"
+  ],
+  "properties": {
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_type",
+          "statement",
+          "value",
+          "cves",
+          "excerpt"
+        ],
+        "properties": {
+          "claim_type": {
+            "enum": [
+              "exploitation_status",
+              "proof_of_concept",
+              "affected_product",
+              "mitigation",
+              "attacker_behavior",
+              "other"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "enum": [
+              "exploited",
+              "none_observed",
+              null
+            ]
+          },
+          "cves": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+            }
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "names": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "name",
+          "excerpt"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "actor",
+              "malware",
+              "tool"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "embedded_instructions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

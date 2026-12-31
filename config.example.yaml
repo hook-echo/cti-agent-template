@@ -1,0 +1,28 @@
+# Copy to config.yaml to use a live model. Works with any server that offers
+# an OpenAI-compatible /chat/completions endpoint, local or hosted.
+base_url: http://localhost:11434/v1
+model: your-model-name
+# The key itself never goes in this file. Name an environment variable, or a
+# file only you can read. local/ is ignored by Git.
+api_key_env: CTI_MODEL_API_KEY
+# api_key_file: local/api-key
+timeout_seconds: 180              # raise this (for example to 1800) on a slow machine
+# Ask the server to allow only replies of the right shape. Helps small models.
+# Not every server supports it; the runner checks every reply either way.
+structured_output: false
+# max_reply_tokens: 1500          # stops a small model from rambling
+# Highest marking this endpoint may receive: clear, green, amber, amber+strict, red.
+# Asset data in the samples is amber+strict. A human decides this value.
+max_tlp: clear
+# reply_token_budget: 300000      # stop calling the model after this many reply tokens in one run
+# Extra request fields, passed through as they are.
+# extra: {reasoning_effort: low}
+
+# Example: Gemma 4, an open-weight model, hosted by Google.
+# On the free tier Google may use what you send, and people may read it, so keep
+# max_tlp at clear. Check the current terms before sending anything real.
+#   base_url: https://generativelanguage.googleapis.com/v1beta/openai
+#   model: gemma-4-31b-it
+#   api_key_file: local/google-api-key
+#   structured_output: true
+#   max_tlp: clear

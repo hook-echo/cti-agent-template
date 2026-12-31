@@ -1,0 +1,12 @@
+# SYNTHETIC. Invented vendors, products and hosts.
+synthetic: true
+source_id: asset-inventory
+as_of: "2026-12-01"
+reliability: B
+tlp: amber+strict
+assets:
+  - {asset_id: edge-vpn-01, vendor: Halvorsen, product: EdgeGate, version: "9.1", internet_facing: true, criticality: critical, owner: Network team, controls: []}
+  - {asset_id: edge-vpn-02, vendor: Halvorsen, product: EdgeGate, version: "9.2", internet_facing: true, criticality: critical, owner: Network team, controls: []}
+  - {asset_id: report-01, vendor: Brightmere, product: ReportServer, version: "4.0", internet_facing: false, criticality: medium, owner: Finance IT, controls: [Network segmentation]}
+  - {asset_id: files-01, vendor: Larkspur, product: FileShare, version: "7.3", internet_facing: false, criticality: high, owner: Collaboration team, controls: []}
+  - {asset_id: portal-01, vendor: Quillon, product: WebPortal, version: "2.5", internet_facing: true, criticality: high, owner: Web team, controls: [Web application firewall]}

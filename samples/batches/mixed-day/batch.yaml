@@ -1,0 +1,47 @@
+# SYNTHETIC. Every item, vendor and CVE is invented.
+case_id: mixed-day
+title: A day with a bit of everything
+as_of: '2026-12-15T09:00:00Z'
+synthetic: true
+source_errors: []
+items:
+- key: mixed-kev:1
+  source_id: kev-list
+  reliability: A
+  tlp: clear
+  title: 'Halvorsen EdgeGate Authentication Bypass Vulnerability'
+  url: https://news.example/1
+  published: '2026-12-14T00:00:00Z'
+  kev: {cve: CVE-2099-0001, vendor: Halvorsen, product: EdgeGate}
+  text: |
+    Halvorsen EdgeGate contains an authentication bypass that gives administrator access.
+- key: mixed-news:1
+  source_id: blog
+  reliability: C
+  tlp: clear
+  title: 'Intruders hide behind scheduled tasks'
+  url: https://news.example/1
+  published: '2026-12-14T08:00:00Z'
+  kev: null
+  text: |
+    In three recent intrusions the attackers created scheduled tasks named like software updaters to stay on Windows hosts.
+- key: mixed-news:2
+  source_id: blog
+  reliability: C
+  tlp: clear
+  title: 'Conference tickets are now on sale'
+  url: https://news.example/2
+  published: '2026-12-14T09:00:00Z'
+  kev: null
+  text: |
+    Early tickets for our spring security conference are available until January.
+- key: mixed-kev:2
+  source_id: kev-list
+  reliability: A
+  tlp: clear
+  title: 'Orrin MailRelay Command Injection Vulnerability'
+  url: https://news.example/2
+  published: '2026-12-15T00:00:00Z'
+  kev: {cve: CVE-2099-0011, vendor: Orrin, product: MailRelay}
+  text: |
+    Orrin MailRelay contains a command injection flaw that allows remote code execution.

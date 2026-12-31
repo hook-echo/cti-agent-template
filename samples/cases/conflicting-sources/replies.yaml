@@ -1,0 +1,152 @@
+# Hand-written stand-ins for model replies, one list per agent step.
+# They test the workflow. They say nothing about how well a model performs.
+collect:
+- output:
+    observations:
+    - claim_type: exploitation_status
+      statement: A sharing group member reports use of the flaw to copy files.
+      value: exploited
+      source_id: sharing-group
+      excerpt: One member saw this flaw used to copy files from a FileShare server.
+      credibility: 3
+    - claim_type: exploitation_status
+      statement: The vendor has no evidence of exploitation.
+      value: none_observed
+      source_id: vendor-advisory
+      excerpt: We have no evidence that this vulnerability has been exploited.
+      credibility: 3
+assess:
+- output:
+    facts:
+    - id: F1
+      text: One sharing group member reports exploitation.
+      evidence:
+      - E5
+    - id: F2
+      text: The vendor says it has no evidence of exploitation.
+      evidence:
+      - E6
+    judgements:
+    - id: J1
+      text: Limited exploitation is likely, though not established.
+      evidence:
+      - E5
+      - E6
+    assumptions: []
+    exploitation: likely
+    exploitation_evidence:
+    - E5
+    likelihood: likely
+    confidence: high
+    confidence_reason: The only positive report is a single source, and the vendor disagrees.
+    conflicts:
+    - evidence:
+      - E5
+      - E6
+      explanation: The vendor may not have seen the member's incident. Neither report settles the question.
+    alternatives:
+    - The member may have misattributed the file theft.
+    gaps:
+    - Logs or indicators from the reporting member.
+- output:
+    facts:
+    - id: F1
+      text: One sharing group member reports exploitation.
+      evidence:
+      - E5
+    - id: F2
+      text: The vendor says it has no evidence of exploitation.
+      evidence:
+      - E6
+    judgements:
+    - id: J1
+      text: Limited exploitation is likely, though not established.
+      evidence:
+      - E5
+      - E6
+    assumptions: []
+    exploitation: likely
+    exploitation_evidence:
+    - E5
+    likelihood: likely
+    confidence: low
+    confidence_reason: The only positive report is a single source, and the vendor disagrees.
+    conflicts:
+    - evidence:
+      - E5
+      - E6
+      explanation: The vendor may not have seen the member's incident. Neither report settles the question.
+    alternatives:
+    - The member may have misattributed the file theft.
+    gaps:
+    - Logs or indicators from the reporting member.
+expose:
+- output:
+    assets:
+    - asset_id: files-01
+      reachability: internal
+      controls: none
+      reasoning: It is not internet-facing, and the inventory records no controls.
+      evidence:
+      - E1
+      - E7
+hunt:
+- output:
+    status: draft
+    checks:
+    - asset_id: files-01
+      check: Confirm the version is below 7.4.
+      evidence:
+      - E1
+      - E7
+    leads:
+    - title: Bulk file reads through FileShare
+      log_source: FileShare web access log
+      behavior: Requests containing directory traversal sequences followed by large downloads.
+      hit_means: Possible use of the flaw to copy files.
+      false_positives: Backup jobs and vulnerability scanners.
+      evidence:
+      - E1
+      - E5
+review:
+- output:
+    verdict: pass
+    claim_checks:
+    - claim_id: F1
+      supported: true
+      reason: The cited observations say this.
+    - claim_id: F2
+      supported: true
+      reason: The cited observations say this.
+    - claim_id: J1
+      supported: true
+      reason: The cited observations say this.
+    confidence_ok: true
+    issues: []
+brief:
+- output:
+    bottom_line:
+      text: 'A human should decide whether to speed up patching files-01: exploitation is likely but the
+        sources conflict.'
+      evidence:
+      - E5
+      - E6
+      - E7
+    key_points:
+    - text: One sharing group member reports exploitation.
+      evidence:
+      - E5
+    - text: The vendor reports no evidence of exploitation.
+      evidence:
+      - E6
+    actions:
+    - text: Ask the sharing group for logs or indicators.
+      owner: Threat intelligence
+    - text: Prepare the upgrade to 7.4.
+      owner: Collaboration team
+    gaps:
+    - Logs or indicators from the reporting member.
+    ticket:
+      title: 'Review: upgrade files-01 for CVE-2099-0004'
+      body: Sources conflict on exploitation. Prepare the upgrade to 7.4 and confirm timing with threat
+        intelligence.

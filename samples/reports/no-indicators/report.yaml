@@ -1,0 +1,21 @@
+# SYNTHETIC. Every name, address and event is invented.
+case_id: no-indicators
+title: Phone calls to the help desk
+as_of: '2026-12-15T09:00:00Z'
+synthetic: true
+origin: null
+pirs: []
+report:
+  source_id: sample-blog
+  reliability: C
+  tlp: clear
+  title: Phone calls to the help desk
+  url: https://blog.example/no-indicators
+  published: '2026-12-14T08:00:00Z'
+  text: |
+    Phone calls to the help desk
+
+    We are seeing intruders phone help desks and pose as employees who lost their phone.
+    The staff member then resets the password and registers a new authenticator for the caller.
+    Once inside, the intruders sign in to the VPN with the reset account.
+    We recommend calling employees back on a known number before any reset.

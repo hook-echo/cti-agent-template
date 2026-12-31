@@ -1,0 +1,55 @@
+# First matching rule wins. A condition left out matches anything.
+# The deadlines and thresholds are EXAMPLES. Set your own before real use.
+#   exploitation: confirmed | likely | poc_only | none_known
+#   reachability: internet | internal | isolated | unknown
+#   criticality:  critical | high | medium | low
+#   controls:     effective | partial | none | unknown
+order: [urgent, high, scheduled, no_action]    # most to least pressing
+# What each priority means in plain words, and phrases a brief may not use with
+# it because they would contradict it.
+wording:
+  urgent: {means: Emergency change now, never_say: [normal patch cycle, normal cycle, routine patch]}
+  high: {means: Expedited patch ahead of the normal cycle, never_say: [normal patch cycle, emergency change, routine patch]}
+  scheduled: {means: Patch in the normal cycle, never_say: [emergency change, patch immediately]}
+  no_action: {means: No patching needed now, never_say: [emergency change, patch immediately]}
+no_asset:
+  id: R0
+  priority: no_action
+  respond_within_hours: null
+  why: No inventory asset matches the affected product and version. Reopen if the inventory was incomplete.
+rules:
+  - id: R1
+    when: {exploitation: [confirmed], reachability: [internet, unknown], controls: [none, partial, unknown]}
+    priority: urgent
+    respond_within_hours: 48
+    why: Exploitation is confirmed, the asset may be reachable from the internet, and controls do not fully stop it.
+  - id: R2
+    when: {exploitation: [confirmed], reachability: [isolated]}
+    priority: scheduled
+    respond_within_hours: 720
+    why: Exploitation is confirmed elsewhere, but the asset is isolated.
+  - id: R3
+    when: {exploitation: [confirmed]}
+    priority: high
+    respond_within_hours: 168
+    why: Exploitation is confirmed, but reachability or controls reduce the immediate risk.
+  - id: R4
+    when: {exploitation: [likely], reachability: [internet, unknown]}
+    priority: high
+    respond_within_hours: 168
+    why: Exploitation is likely and the asset may be reachable from the internet.
+  - id: R5
+    when: {exploitation: [likely], reachability: [internal], criticality: [critical, high]}
+    priority: high
+    respond_within_hours: 168
+    why: Exploitation is likely and an important internal asset is affected.
+  - id: R6
+    when: {exploitation: [poc_only], reachability: [internet, unknown], criticality: [critical, high]}
+    priority: high
+    respond_within_hours: 168
+    why: Exploit code is public and an important, possibly internet-facing asset is affected.
+  - id: R9
+    when: {}
+    priority: scheduled
+    respond_within_hours: 720
+    why: No faster rule applies. Handle in the normal patch cycle.

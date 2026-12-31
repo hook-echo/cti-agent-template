@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "technique-mapping",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "behaviors"
+  ],
+  "properties": {
+    "behaviors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "behavior_id",
+          "techniques",
+          "none_because"
+        ],
+        "properties": {
+          "behavior_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "techniques": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "technique_id",
+                "name",
+                "reason"
+              ],
+              "properties": {
+                "technique_id": {
+                  "type": "string",
+                  "pattern": "^T\\d{4}(\\.\\d{3})?$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "none_because": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

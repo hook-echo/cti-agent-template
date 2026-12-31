@@ -1,0 +1,16 @@
+# Hand-written stand-ins for model replies. They test the workflow, not a model.
+triage:
+- output:
+    items:
+    - item_id: I1
+      verdict: relevant
+      pirs: [PIR-2]
+      reason: Describes attacker behavior before encryption.
+      excerpt: Operators install a remote support tool, then disable backups.
+      embedded_instructions: true
+    - item_id: I2
+      verdict: relevant
+      pirs: [PIR-2]
+      reason: Log clearing can be hunted.
+      excerpt: the intruders cleared the Windows Security event log on each server
+      embedded_instructions: false

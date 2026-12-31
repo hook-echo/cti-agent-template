@@ -1,0 +1,96 @@
+# AI risk profile for the report extractor. AI-assistance note: drafted with
+# Claude. Likelihood and impact are the author's estimates. Review them.
+id: report-extraction
+name: Scribe
+enabled: true
+owner: null
+purpose: Records what one report says as sourced facts, ATT&CK techniques and judged indicators, so the work can be reused.
+users: [CTI analysts, Later agents that read approved records]
+benefits: Less copying by hand, and every entry can be traced to words in the report.
+not_for:
+  - Deciding whether a report is true
+  - Attributing attacks to a person or group
+  - Blocking anything automatically
+affected:
+  - Owners of domains and addresses wrongly marked malicious
+  - Victims named in a report
+  - Teams who hunt for or block what the record lists
+knowledge_limits:
+  - It reads only the text supplied, not images, links or attachments
+  - It cannot tell whether an indicator is still in use
+  - Its knowledge of ATT&CK may be older than the current release
+oversight: An analyst approves each record and sees an excerpt for every entry and each verdict changed by rule. An escalated record needs a written note.
+third_parties:
+  - {name: The model provider in config.yaml, provides: The language model, concern: Terms may allow use of what is sent; the model may change or become unavailable}
+  - {name: MITRE, provides: The ATT&CK technique list, concern: "Releases rename and retire techniques, so the list must be refreshed"}
+  - {name: Report publishers, provides: The report text, concern: "Copyright applies to the text, and reports can be wrong"}
+risks:
+  - id: K1
+    risk: Something legitimate is marked malicious and later blocked.
+    category: Information Integrity
+    likelihood: medium
+    impact: high
+    treatment: mitigate
+    controls:
+      - {what: Protected domains and private addresses can never be malicious, where: policy/never-malicious.yaml}
+      - {what: Nothing is exported before approval, where: runner/store.py}
+    residual: Only listed domains are protected. Others rely on the analyst.
+  - id: K2
+    risk: A planted report poisons the store or manipulates the agent.
+    category: Information Security
+    likelihood: medium
+    impact: high
+    treatment: mitigate
+    controls:
+      - {what: The role that reads raw text has no tools, where: policy/tool-permissions.yaml}
+      - {what: Embedded instructions and protected indicators escalate the run, where: runner/steps.py}
+    residual: Detection relies on the model noticing. A false but plausible report looks like a true one.
+  - id: K3
+    risk: The agent invents a fact, technique or indicator.
+    category: Confabulation
+    likelihood: medium
+    impact: high
+    treatment: mitigate
+    controls:
+      - {what: Code finds the indicators and the agent cannot add any, where: runner/indicators.py}
+      - {what: "Excerpts must match word for word, and technique IDs must match their names", where: runner/checks.py}
+    residual: A real technique can still be the wrong one for the behavior.
+  - id: K4
+    risk: Something important in the report is left out.
+    category: Confabulation
+    likelihood: medium
+    impact: medium
+    treatment: mitigate
+    controls:
+      - {what: CVE and technique IDs in the text cannot be omitted, where: runner/steps.py}
+      - {what: "Each recorded behavior must be mapped, or a reason given", where: tasks/map-techniques.md}
+      - {what: Reports that are too long are refused instead of cut, where: runner/engine.py}
+    residual: Omitted behavior that has no ID is not detected.
+  - id: K5
+    risk: A restricted report is sent to a provider not cleared for it.
+    category: Data Privacy
+    likelihood: medium
+    impact: high
+    treatment: mitigate
+    controls:
+      - {what: A marking limit blocks the call, where: runner/tlp.py}
+    residual: The analyst sets the marking. A wrong label defeats the control.
+  - id: K6
+    risk: Old indicators stay in use after attackers have moved on.
+    category: Information Integrity
+    likelihood: high
+    impact: medium
+    treatment: accept
+    controls:
+      - {what: Each indicator carries the date of its report, where: runner/store.py}
+    residual: Nothing expires. Check the age of an indicator before acting on it.
+measures:
+  - {name: Techniques missed or wrong on samples, how: python -m runner eval --workflow report-extraction, target: null}
+  - {name: Indicator verdicts wrong on samples, how: python -m runner eval --workflow report-extraction, target: null}
+  - {name: Entries an analyst disagrees with, how: Count them by hand for a few records each month, target: null}
+not_measured:
+  - "Whether the facts recorded are complete: the samples label techniques and indicators only"
+  - "Harm from a wrong indicator: nothing is connected to blocking yet"
+review: {every_days: null, how: "Compare a few records with their reports, rerun the evaluation, and refresh the ATT&CK list."}
+shutdown: Set enabled to false above. Approved records stay in the store and can still be read. Export any you must keep before using reset.
+non_ai_alternative: Use the indicator finder alone and write the facts and techniques by hand.

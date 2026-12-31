@@ -1,0 +1,16 @@
+id: report-extraction
+unit: report           # starts from the text of one report
+decision: What from this report should we keep and reuse?
+trigger: A report worth reading, usually an item approved from Scout's digest.
+
+steps:
+  - {id: find,     stage: discover, type: code,  function: find_indicators}
+  - {id: extract,  stage: discover, type: agent, task: extract-report}
+  - {id: behaviors, stage: discover, type: code, function: list_behaviors}
+  - {id: map,      stage: discover, type: agent, task: map-techniques, when: behaviors_found}
+  - {id: judge,    stage: discover, type: agent, task: judge-indicators, when: indicators_found}
+  - {id: assemble, stage: mobilize, type: code,  function: assemble_record}
+  - {id: approve,  stage: mobilize, type: gate}
+
+# protected_indicator: the agent called something malicious that never may be.
+escalate_on: [embedded_instructions, denied_tool_call, protected_indicator]

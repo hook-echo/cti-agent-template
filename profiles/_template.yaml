@@ -1,0 +1,31 @@
+# AI risk profile for one agent workflow. Copy to profiles/<workflow id>.yaml.
+# The runner refuses a workflow without a complete profile.
+id: your-workflow-id
+name: Your Agent         # what people call it; the id stays the same if this changes
+enabled: true                 # false is the off switch
+owner: null                   # the person answerable for this agent. null is reported as a gap
+purpose: What it does, and the decision it supports.
+users: [who reads the output]
+benefits: What improves if it works.
+not_for: [a use this agent must not be put to]
+affected: [people who could be harmed by a mistake, including those who never see the output]
+knowledge_limits: [what the model does not or cannot know]
+oversight: Who checks what, and what they can see and change.
+third_parties:
+  - {name: a supplier, provides: a model or feed, concern: what could go wrong}
+risks:                        # category: a risk name from NIST AI 600-1, or your own
+  - id: K1
+    risk: What could go wrong.
+    category: Information Security
+    likelihood: medium        # low, medium, high
+    impact: high              # low, medium, high
+    treatment: mitigate       # mitigate, accept, transfer, avoid
+    controls:
+      - {what: How it is reduced, where: runner/checks.py}
+    residual: What is still left after the controls.
+measures:
+  - {name: what you count, how: the command or method, target: null}
+not_measured: [a risk you cannot measure yet, and why]
+review: {every_days: null, how: What to look at each time.}
+shutdown: How to stop it, and what to do with its records.
+non_ai_alternative: What you would do without it.

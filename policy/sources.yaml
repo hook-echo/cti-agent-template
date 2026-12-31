@@ -1,0 +1,25 @@
+# Where the collector looks. Owned by a human. Only runner/feeds.py uses the URLs.
+# reliability: A (completely reliable) to F (cannot be judged). These ratings are
+# EXAMPLES. Set your own.
+# format: kev (CISA's JSON catalog) or rss
+- id: cisa-kev
+  name: CISA Known Exploited Vulnerabilities
+  url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  format: kev
+  reliability: A
+  tlp: clear
+  enabled: true
+- id: cert-eu
+  name: CERT-EU security advisories
+  url: https://cert.europa.eu/publications/security-advisories-rss
+  format: rss
+  reliability: A
+  tlp: clear
+  enabled: true
+- id: sans-isc
+  name: SANS Internet Storm Center diary
+  url: https://isc.sans.edu/rssfeed_full.xml
+  format: rss
+  reliability: B
+  tlp: clear
+  enabled: true

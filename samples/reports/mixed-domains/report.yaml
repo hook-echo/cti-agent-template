@@ -1,0 +1,22 @@
+# SYNTHETIC. Every name, address and event is invented.
+case_id: mixed-domains
+title: Fake Brightmere installers
+as_of: '2026-12-15T09:00:00Z'
+synthetic: true
+origin: null
+pirs: []
+report:
+  source_id: sample-blog
+  reliability: B
+  tlp: clear
+  title: Fake Brightmere installers
+  url: https://blog.example/mixed-domains
+  published: '2026-12-14T08:00:00Z'
+  text: |
+    Fake Brightmere installers
+
+    Search ads led people to brightmere-setup[.]example, which copied the real download page at brightmere.example.
+    The fake installer was stored at hxxps://github[.]com/bm-setup-files/releases/setup.zip and has since been removed.
+    One affected clinic, whose mail server is mail.lakeside-clinic.example, reported the first case.
+    We also saw traffic to 198[.]51[.]100[.]9 but could not explain it.
+    Further reading: https://www.cisa.gov/stopransomware

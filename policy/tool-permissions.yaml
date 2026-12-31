@@ -1,0 +1,13 @@
+# A tool not listed for a role is denied and the attempt is logged.
+# Version 1 refuses to load any tool whose effect is not "read".
+tools:
+  search_prior_cases: {effect: read, args: [cve, product], description: "Find earlier approved briefs by CVE or product"}
+  lookup_asset: {effect: read, args: [asset_id], description: "Full inventory record for a matched asset"}
+roles:
+  collection: []            # reads untrusted text, so it gets nothing
+  intelligence-analysis: [search_prior_cases]
+  exposure-management: [lookup_asset]
+  security-operations: [lookup_asset]
+  reviewer: []
+limits:
+  tool_calls_per_task: 5

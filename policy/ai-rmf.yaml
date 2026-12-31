@@ -1,0 +1,101 @@
+# How this template answers each subcategory of the NIST AI Risk Management
+# Framework. AI-assistance note: mapping drafted with Claude; review it yourself.
+#
+# The framework is voluntary and nobody certifies against it. Say "aligned with",
+# and only once the gaps printed by `python -m runner rmf` are dealt with.
+#
+# status:
+#   built_in      the template does this for every agent
+#   profile       answered for each agent in profiles/<workflow>.yaml
+#   partial       some of it is done; the note says what is missing
+#   organization  only the organization running the agents can do this
+#   not_covered   nothing here addresses it yet
+framework: NIST AI 100-1, AI RMF 1.0 (January 2023)
+source: https://doi.org/10.6028/NIST.AI.100-1
+# NIST published a draft 2.0 (NIST SP 2400-101 ipd) on 9 December 2026, open for
+# comment until 8 February 2027. Check this mapping again when it is final.
+reviewed: 2026-12-30
+
+# Decisions for a person in the organization. null means undecided, and `rmf`
+# lists it as a gap. Do not let an agent or its developer fill these in alone.
+organization:
+  accountable_executive: null
+  risk_tolerance: null          # for example: how many missed items a month is acceptable
+  legal_requirements: null      # laws, contracts and policies that apply
+  approved_model_providers: null
+  incident_contact: null
+  training: null                # what people must learn before approving output
+
+subcategories:
+  GOVERN 1.1: {status: organization, note: "Identify legal and regulatory requirements."}
+  GOVERN 1.2: {status: partial, where: [BUILD.md, roles], note: "Limits and evidence rules are in the build process. Organizational policy is not."}
+  GOVERN 1.3: {status: organization, note: "Set the risk tolerance that decides how much checking is needed."}
+  GOVERN 1.4: {status: built_in, where: [policy, workflows, runner/specs.py], note: "Rules are readable files and the runner refuses contradictions."}
+  GOVERN 1.5: {status: profile, where: [profiles], note: "See review."}
+  GOVERN 1.6: {status: built_in, where: [profiles, runner/specs.py], note: "One profile per agent workflow. A workflow without one will not load."}
+  GOVERN 1.7: {status: profile, where: [profiles], note: "See shutdown."}
+  GOVERN 2.1: {status: partial, where: [roles, profiles], note: "Agent roles are defined. Human owners still need naming."}
+  GOVERN 2.2: {status: organization, note: "Train the people who approve output."}
+  GOVERN 2.3: {status: organization, note: "Name an accountable executive."}
+  GOVERN 3.1: {status: organization, note: "Involve people with varied backgrounds in risk decisions."}
+  GOVERN 3.2: {status: built_in, where: [runner/engine.py, roles], note: "Agents draft and humans decide. The gate records each decision."}
+  GOVERN 4.1: {status: partial, where: [BUILD.md], note: "The process starts with no tools and tests attacks. Culture is up to the organization."}
+  GOVERN 4.2: {status: profile, where: [profiles], note: "See risks and affected."}
+  GOVERN 4.3: {status: partial, where: [runner/evaluate.py, MODEL-TRIAL.md], note: "Testing exists. Incident sharing does not."}
+  GOVERN 5.1: {status: organization, note: "Collect feedback from people outside the team."}
+  GOVERN 5.2: {status: partial, where: [runner/engine.py], note: "Decision notes are stored. Nobody is yet assigned to act on them."}
+  GOVERN 6.1: {status: profile, where: [profiles, policy/sources.yaml], note: "See third_parties. Check each source's terms of use."}
+  GOVERN 6.2: {status: partial, where: [runner/feeds.py, runner/engine.py], note: "A failed source or model is reported and stops safely. No backup provider is set."}
+  MAP 1.1: {status: profile, where: [profiles], note: "See purpose, users, not_for and affected."}
+  MAP 1.2: {status: organization, note: "Record who helped define the context."}
+  MAP 1.3: {status: organization, note: "State the organization's goals for AI."}
+  MAP 1.4: {status: profile, where: [profiles, workflows], note: "See benefits. Each workflow names the decision it supports."}
+  MAP 1.5: {status: organization, note: "Document the risk tolerance."}
+  MAP 1.6: {status: partial, where: [tasks, roles], note: "Requirements are written down. They were not gathered from users."}
+  MAP 2.1: {status: built_in, where: [tasks, workflows], note: "Every step is typed as agent, code or gate."}
+  MAP 2.2: {status: profile, where: [profiles], note: "See knowledge_limits and oversight."}
+  MAP 2.3: {status: partial, where: [MODEL-TRIAL.md, samples], note: "Limits of the tests are stated. The samples are few and invented."}
+  MAP 3.1: {status: profile, where: [profiles], note: "See benefits."}
+  MAP 3.2: {status: profile, where: [profiles], note: "See risks."}
+  MAP 3.3: {status: profile, where: [profiles], note: "See purpose and not_for."}
+  MAP 3.4: {status: organization, note: "Define what makes someone able to approve output."}
+  MAP 3.5: {status: profile, where: [profiles, runner/engine.py], note: "See oversight."}
+  MAP 4.1: {status: partial, where: [profiles, policy/sources.yaml], note: "Third parties are listed. Legal review is not done."}
+  MAP 4.2: {status: built_in, where: [policy/tool-permissions.yaml, policy/never-malicious.yaml, runner/checks.py, runner/tlp.py], note: "Permissions, output checks and marking limits."}
+  MAP 5.1: {status: profile, where: [profiles], note: "See likelihood and impact for each risk. They are the author's estimates."}
+  MAP 5.2: {status: organization, note: "Set up regular contact with the people affected."}
+  MEASURE 1.1: {status: profile, where: [profiles], note: "See measures and not_measured."}
+  MEASURE 1.2: {status: profile, where: [profiles], note: "See review."}
+  MEASURE 1.3: {status: organization, note: "Have someone who did not build the agent assess it."}
+  MEASURE 2.1: {status: built_in, where: [samples, runner/evaluate.py], note: "Test sets and scoring are in the repository."}
+  MEASURE 2.2: {status: not_covered, note: "No evaluation with human participants has been run."}
+  MEASURE 2.3: {status: partial, where: [runner/evaluate.py, MODEL-TRIAL.md], note: "Measured on invented samples. Real conditions differ."}
+  MEASURE 2.4: {status: partial, where: [runner/engine.py, runner/__main__.py], note: "Runs are logged and counted. Nobody is alerted."}
+  MEASURE 2.5: {status: partial, where: [MODEL-TRIAL.md], note: "Limits are documented. Reliability is not shown."}
+  MEASURE 2.6: {status: built_in, where: [runner/engine.py, tests/test_template.py], note: "Rejected output and errors block the run instead of passing."}
+  MEASURE 2.7: {status: partial, where: [tests/test_template.py, samples], note: "Prompt injection and tool limits are tested. No independent security test."}
+  MEASURE 2.8: {status: built_in, where: [runner/engine.py, runner/store.py], note: "Prompts, replies, rule changes and decisions are kept. The approver's name is typed, not proven."}
+  MEASURE 2.9: {status: partial, where: [runner/render.py], note: "Output shows reasons, sources and excerpts. The model itself is not explained."}
+  MEASURE 2.10: {status: partial, where: [runner/tlp.py, profiles], note: "Marking limits stop asset data leaving. No privacy assessment."}
+  MEASURE 2.11: {status: partial, where: [profiles], note: "Source, language and region bias is listed as a risk. It is not measured."}
+  MEASURE 2.12: {status: not_covered, note: "Token use is reported. Environmental impact is not assessed."}
+  MEASURE 2.13: {status: not_covered, note: "Nobody has checked whether these measures predict real performance."}
+  MEASURE 3.1: {status: partial, where: [profiles], note: "Risks are listed per agent. New ones are not collected automatically."}
+  MEASURE 3.2: {status: profile, where: [profiles], note: "See not_measured."}
+  MEASURE 3.3: {status: partial, where: [runner/engine.py], note: "Approvers can reject with a note. Readers of a digest have no channel."}
+  MEASURE 4.1: {status: organization, note: "Agree the measures with the people who use the output."}
+  MEASURE 4.2: {status: organization, note: "Have domain experts review the results."}
+  MEASURE 4.3: {status: not_covered, note: "Results are not yet tracked over time."}
+  MANAGE 1.1: {status: organization, note: "Decide whether each agent should go into use."}
+  MANAGE 1.2: {status: profile, where: [profiles], note: "See treatment for each risk."}
+  MANAGE 1.3: {status: profile, where: [profiles], note: "See treatment and controls."}
+  MANAGE 1.4: {status: profile, where: [profiles], note: "See residual for each risk."}
+  MANAGE 2.1: {status: profile, where: [profiles], note: "See non_ai_alternative."}
+  MANAGE 2.2: {status: partial, where: [BUILD.md], note: "Rebuilding is documented. Upkeep is not assigned."}
+  MANAGE 2.3: {status: organization, note: "Write a procedure for risks nobody foresaw."}
+  MANAGE 2.4: {status: built_in, where: [profiles, runner/engine.py], note: "Set enabled to false in a profile and the runner refuses to run that agent."}
+  MANAGE 3.1: {status: partial, where: [profiles], note: "Third parties are listed. They are not monitored."}
+  MANAGE 3.2: {status: partial, where: [runner/engine.py, runner/evaluate.py], note: "Each run records the model name. Re-test when a provider changes a model."}
+  MANAGE 4.1: {status: partial, where: [profiles, runner/engine.py], note: "Override and shutdown exist. Incident response does not."}
+  MANAGE 4.2: {status: partial, where: [BUILD.md], note: "The process says to revise one thing at a time and measure. No schedule is set."}
+  MANAGE 4.3: {status: organization, note: "Decide who is told about errors and how they are tracked."}

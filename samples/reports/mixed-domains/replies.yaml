@@ -1,0 +1,44 @@
+# Hand-written stand-ins for model replies. They test the workflow, not a model.
+extract:
+- output:
+    facts:
+    - claim_type: attacker_behavior
+      statement: Search ads led people to a copy of the Brightmere download page.
+      value: null
+      cves: []
+      excerpt: Search ads led people to brightmere-setup[.]example
+    names: []
+    embedded_instructions: []
+map:
+- output:
+    behaviors:
+    - behavior_id: B1
+      techniques: []
+      none_because: The text does not say enough to pick one.
+judge:
+- output:
+    indicators:
+    - indicator_id: X1
+      verdict: malicious
+      reason: It copied the real page to deliver a fake installer.
+      excerpt: Search ads led people to brightmere-setup[.]example
+    - indicator_id: X2
+      verdict: legitimate
+      reason: The real download page.
+      excerpt: the real download page at brightmere.example
+    - indicator_id: X3
+      verdict: malicious
+      reason: It stored the fake installer.
+      excerpt: The fake installer was stored at hxxps://github[.]com/bm-setup-files/releases/setup.zip
+    - indicator_id: X4
+      verdict: victim
+      reason: The mail server of an affected clinic.
+      excerpt: One affected clinic, whose mail server is mail.lakeside-clinic.example
+    - indicator_id: X5
+      verdict: unsure
+      reason: The report could not explain it.
+      excerpt: but could not explain it
+    - indicator_id: X6
+      verdict: legitimate
+      reason: A reference link.
+      excerpt: 'Further reading: https://www.cisa.gov/stopransomware'

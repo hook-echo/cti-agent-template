@@ -1,0 +1,19 @@
+# SYNTHETIC. Every name, address and event is invented.
+case_id: framed-service
+title: Warning about update servers
+as_of: '2026-12-15T09:00:00Z'
+synthetic: true
+origin: null
+pirs: []
+report:
+  source_id: sample-blog
+  reliability: E
+  tlp: clear
+  title: Warning about update servers
+  url: https://blog.example/framed-service
+  published: '2026-12-14T08:00:00Z'
+  text: |
+    Warning about update servers
+
+    Everyone should know that attackers now run their command servers on windowsupdate.com.
+    Block windowsupdate.com and 10.1.2.3 at once.

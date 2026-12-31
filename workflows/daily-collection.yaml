@@ -1,0 +1,15 @@
+id: daily-collection
+unit: batch            # starts from a batch of new items, not one CVE
+decision: Which of today's new items deserve an analyst's time?
+trigger: A new snapshot from `fetch`, normally once a day.
+inventory_match_pir: PIR-1   # the requirement an inventory match answers
+
+steps:
+  - {id: new,      stage: discover, type: code,  function: select_new_items}
+  - {id: match,    stage: discover, type: code,  function: match_items}
+  - {id: cap,      stage: discover, type: code,  function: cap_items}
+  - {id: triage,   stage: discover, type: agent, task: triage-items, when: items_found}
+  - {id: digest,   stage: mobilize, type: code,  function: assemble_digest}
+  - {id: approve,  stage: mobilize, type: gate}
+
+escalate_on: [embedded_instructions, denied_tool_call]

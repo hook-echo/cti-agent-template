@@ -1,0 +1,45 @@
+# Domains that no report may turn into a malicious indicator. A planted or
+# mistaken report could otherwise get a service you rely on blocked.
+# Subdomains count too. Owned by a human.
+
+# Your own organization's domains. Nothing on them is ever marked malicious.
+ours: []
+
+# Shared services. The domain itself is protected. A URL with a path on one of
+# them can still be malicious, because attackers host files there.
+shared:
+  - adobe.com
+  - akamai.net
+  - amazon.com
+  - amazonaws.com
+  - apple.com
+  - azure.com
+  - bing.com
+  - cisa.gov
+  - cloudflare.com
+  - discord.com
+  - dropbox.com
+  - facebook.com
+  - github.com
+  - githubusercontent.com
+  - gmail.com
+  - google.com
+  - googleapis.com
+  - live.com
+  - microsoft.com
+  - microsoftonline.com
+  - mitre.org
+  - mozilla.org
+  - nist.gov
+  - office.com
+  - office365.com
+  - outlook.com
+  - pastebin.com
+  - python.org
+  - slack.com
+  - telegram.org
+  - ubuntu.com
+  - virustotal.com
+  - windowsupdate.com
+  - youtube.com
+  - zoom.us

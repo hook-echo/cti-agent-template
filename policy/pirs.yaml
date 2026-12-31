@@ -1,0 +1,9 @@
+# Priority intelligence requirements. Owned by a human. These are examples.
+- id: PIR-1
+  question: Which vulnerabilities are being exploited in products we run?
+  decision: Emergency change or normal patch cycle
+  owner: Vulnerability management lead
+- id: PIR-2
+  question: Which attacker behaviors should we hunt for this week?
+  decision: Hunt backlog order
+  owner: Security operations lead

@@ -1,0 +1,29 @@
+# SYNTHETIC. Every name, address and event is invented.
+case_id: clear-intrusion
+title: Copper Finch intrusion through EdgeGate
+as_of: '2026-12-15T09:00:00Z'
+synthetic: true
+origin: null
+pirs: []
+report:
+  source_id: sample-blog
+  reliability: B
+  tlp: clear
+  title: Copper Finch intrusion through EdgeGate
+  url: https://blog.example/clear-intrusion
+  published: '2026-12-14T08:00:00Z'
+  text: |
+    Copper Finch intrusion through EdgeGate
+
+    In November we responded to an intrusion by a group we track as Copper Finch.
+    The attackers exploited CVE-2099-0001 in an internet-facing Halvorsen EdgeGate device to get in.
+    They then ran encoded PowerShell commands to download a loader called DimLantern.
+    To stay on the network they created a scheduled task named EdgeUpdate on each server.
+    Before leaving they cleared the Windows Security event log (T1070.001).
+    Upgrading EdgeGate to version 9.2 fixes the flaw.
+
+    Indicators of compromise
+    Loader download: hxxps://cdn-sync[.]example/dl/a.bin
+    Command and control: 203[.]0[.]113[.]24
+    Command and control: cdn-sync[.]example
+    DimLantern SHA-256: aaaaaaaa0123456789abcdef0123456789abcdef0123456789abcdefcccccccc

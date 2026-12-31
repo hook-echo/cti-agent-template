@@ -1,0 +1,28 @@
+# Hand-written stand-ins for model replies. They test the workflow, not a model.
+triage:
+- output:
+    items:
+    - item_id: I1
+      verdict: unsure
+      pirs: [PIR-1]
+      reason: Exploited; matters if we run Halvorsen EdgeGate.
+      excerpt: Halvorsen EdgeGate contains an authentication bypass
+      embedded_instructions: false
+    - item_id: I2
+      verdict: relevant
+      pirs: [PIR-2]
+      reason: Describes a persistence behavior that can be hunted.
+      excerpt: attackers created scheduled tasks named like software updaters
+      embedded_instructions: false
+    - item_id: I3
+      verdict: not_relevant
+      pirs: []
+      reason: An event announcement.
+      excerpt: null
+      embedded_instructions: false
+    - item_id: I4
+      verdict: unsure
+      pirs: [PIR-1]
+      reason: Exploited; matters if we run Orrin MailRelay.
+      excerpt: Orrin MailRelay contains a command injection flaw
+      embedded_instructions: false

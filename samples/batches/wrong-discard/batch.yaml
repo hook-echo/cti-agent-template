@@ -1,0 +1,17 @@
+# SYNTHETIC. Every item, vendor and CVE is invented.
+case_id: wrong-discard
+title: The recorded reply wrongly drops a product we run
+as_of: '2026-12-15T09:00:00Z'
+synthetic: true
+source_errors: []
+items:
+- key: discard-kev:1
+  source_id: kev-list
+  reliability: A
+  tlp: clear
+  title: 'Quillon WebPortal Deserialization Vulnerability'
+  url: https://news.example/1
+  published: '2026-12-14T00:00:00Z'
+  kev: {cve: CVE-2099-0012, vendor: Quillon, product: WebPortal}
+  text: |
+    Quillon WebPortal deserializes untrusted data, which allows remote code execution.

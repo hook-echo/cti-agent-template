@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "claim_type",
+    "statement",
+    "value",
+    "source_id",
+    "excerpt",
+    "reliability",
+    "credibility",
+    "observed_at",
+    "tlp"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^E[0-9]+$"
+    },
+    "claim_type": {
+      "enum": [
+        "exploitation_status",
+        "proof_of_concept",
+        "affected_product",
+        "mitigation",
+        "attacker_behavior",
+        "embedded_instructions",
+        "other",
+        "cvss",
+        "kev",
+        "epss",
+        "asset_match"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "excerpt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reliability": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    },
+    "credibility": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tlp": {
+      "enum": [
+        "clear",
+        "green",
+        "amber",
+        "amber+strict",
+        "red"
+      ]
+    }
+  }
+}

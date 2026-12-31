@@ -1,0 +1,95 @@
+# AI risk profile for the collector. AI-assistance note: drafted with Claude.
+# Likelihood and impact are the author's estimates. Review them.
+id: daily-collection
+name: Scout
+enabled: true
+owner: null
+purpose: Sorts new public security items against the intelligence requirements, to help an analyst choose what to read today.
+users: [CTI analysts]
+benefits: Less time spent on irrelevant items, with a written reason for each choice.
+not_for:
+  - Deciding remediation priority or triggering a change
+  - Proving that a product is or is not affected
+  - Replacing direct alerts from vendors
+affected:
+  - Asset owners whose exposure goes unnoticed if an item is wrongly set aside
+  - Analysts who may come to trust the sorting too much
+knowledge_limits:
+  - It is not shown the asset inventory, so it cannot know what is in use
+  - It reads at most 2,000 characters of each item and does not follow links
+  - It sees only the sources in policy/sources.yaml
+oversight: An analyst approves each digest. It shows reasons and excerpts, lists every item set aside, and shows any verdict changed by rule. An escalated digest needs a written note.
+third_parties:
+  - {name: The model provider in config.yaml, provides: The language model, concern: Terms may allow use of what is sent; the model may change or become unavailable}
+  - {name: "CISA, CERT-EU and SANS", provides: Public feeds, concern: "Feeds may stop, change format or carry a mistake"}
+risks:
+  - id: K1
+    risk: A relevant item is set aside and nobody looks at it.
+    category: Human-AI Configuration
+    likelihood: medium
+    impact: high
+    treatment: mitigate
+    controls:
+      - {what: Inventory matches from the KEV catalog cannot be dropped, where: runner/steps.py}
+      - {what: The task prefers unsure to a guess, where: tasks/triage-items.md}
+      - {what: Everything set aside is listed with a reason, where: runner/render.py}
+    residual: Items from other sources are not matched to the inventory, so a miss there relies on the reader.
+  - id: K2
+    risk: Text in a feed manipulates the agent.
+    category: Information Security
+    likelihood: medium
+    impact: medium
+    treatment: mitigate
+    controls:
+      - {what: The role that reads raw text has no tools, where: policy/tool-permissions.yaml}
+      - {what: "Feed text is fenced as data, and a flagged item escalates the run", where: runner/engine.py}
+      - {what: "Feed text cannot become links, embeds or formatting", where: runner/render.py}
+    residual: Detection relies on the model noticing. A quiet manipulation could still change a verdict.
+  - id: K3
+    risk: The agent invents a reason or quotation.
+    category: Confabulation
+    likelihood: medium
+    impact: medium
+    treatment: mitigate
+    controls:
+      - {what: "Excerpts must match the source word for word, and requirements must exist", where: runner/checks.py}
+    residual: The reason itself is not checked and can be wrong.
+  - id: K4
+    risk: Asset data reaches the model provider.
+    category: Data Privacy
+    likelihood: low
+    impact: high
+    treatment: mitigate
+    controls:
+      - {what: Matching is done in code and only item text is sent, where: runner/steps.py}
+      - {what: A marking limit blocks the call, where: runner/tlp.py}
+    residual: The wording of your requirements is sent. Do not put sensitive facts in it.
+  - id: K5
+    risk: English-language and Western sources give a one-sided view.
+    category: Harmful Bias and Homogenization
+    likelihood: high
+    impact: medium
+    treatment: accept
+    controls:
+      - {what: Sources are listed and easy to change, where: policy/sources.yaml}
+    residual: Threats reported elsewhere will be missed or arrive late.
+  - id: K6
+    risk: A source or the model fails and the gap goes unnoticed.
+    category: Value Chain and Component Integration
+    likelihood: medium
+    impact: medium
+    treatment: mitigate
+    controls:
+      - {what: "The digest names failed sources, and a failed run is blocked", where: runner/feeds.py}
+    residual: Nothing alerts you if the collector is not run at all. Items older than the date window are then skipped.
+measures:
+  - {name: Relevant sample items missed, how: python -m runner eval --workflow daily-collection, target: null}
+  - {name: Irrelevant sample items kept, how: python -m runner eval --workflow daily-collection, target: null}
+  - {name: Items an analyst moves out of the set-aside list, how: Count them by hand each week, target: null}
+not_measured:
+  - "Relevant items missing from every source: nothing to compare against"
+  - "Bias by region or language: the samples do not cover it"
+  - "Over-reliance by analysts: needs a study with people"
+review: {every_days: null, how: "Read a sample of set-aside items, rerun the evaluation, and check the sources and model are unchanged."}
+shutdown: Set enabled to false above. Existing digests stay in the store and can still be read. Export any you must keep before using reset.
+non_ai_alternative: Subscribe to the feeds and read them by hand, or filter by product keyword.
